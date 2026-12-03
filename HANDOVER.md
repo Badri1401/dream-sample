@@ -1,5 +1,5 @@
 # Handover: dream_sample, 2026-12-03
-> Current work is Claude Opus 5.5 on the Piper X: see `claude_piper/HANDOVER.md`. Below: the paused DreamZero track.
+> Current work is Claude Opus 5.5 on the Piper X: separate repo piper-claude-setup, local `claude_piper/HANDOVER.md`. Below: the paused DreamZero track.
 ## Goal
 DreamZero-DROID (14B, cloud server) driving one arm of the bimanual Piper X; client on a Jetson Orin NX.
 ## Done so far (verified on the x86_64 laptop)

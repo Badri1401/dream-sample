@@ -3,3 +3,4 @@ runs/
 __pycache__/
 *.pyc
 jetson/can_scripts/
+claude_piper/

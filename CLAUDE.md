@@ -1,7 +1,7 @@
 # dream_sample: rules for Claude Code (laptop or Jetson)
 
-**Current goal (2026-12-03):** Claude Opus 5.5 (effort high) drives the bimanual Piper X: work in `claude_piper/`
-(its own CLAUDE.md, HANDOVER.md, TODO.md, .venv). DreamZero (the rest of this repo) is paused.
+**Current goal (2026-12-03):** Claude Opus 5.5 (effort high) drives the bimanual Piper X in the SEPARATE repo
+piper-claude-setup, checked out locally at `claude_piper/` (gitignored here; own git, CLAUDE.md, HANDOVER.md, TODO.md). This repo's DreamZero work is paused.
 **Earlier goal:** run DreamZero-DROID (cloud server) zero-shot on one arm of the rig; client on a Jetson Orin NX.
 **Next step:** the first unticked box in `TODO.md`. Context from the last session: `HANDOVER.md` (if present).
 
