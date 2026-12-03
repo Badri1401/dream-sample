@@ -1,5 +1,8 @@
 # dream_sample: DreamZero-DROID on the bimanual Piper X rig
 
+> **Now in use (2026-12-03): [`claude_piper/`](claude_piper/README.md)**: Claude Opus 5.5 (effort high) drives both Piper X
+> arms, one safety-checked command per turn. The DreamZero client below is paused.
+
 DreamZero ([paper](https://arxiv.org/abs/2602.15922), [code](https://github.com/dreamzero0/dreamzero)) is a 14B
 world-action model: from 3 camera views + a sentence it "dreams" the next video frames and a chunk of actions.
 The released policy checkpoint, **DreamZero-DROID**, was trained on one Franka arm (DROID data). It has never seen a Piper.
