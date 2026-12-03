@@ -23,7 +23,8 @@ If instead you see `0` for gs_usb → module not loaded yet → fine until step 
 bash ~/dream_sample/jetson/setup_jetson.sh
 ```
 Expected near the end: `PASS  test_all.py  8/8 loop cases passed` and `PASS  sdk_check.py  4/4 SDK checks passed`.
-Stage 4 `FAIL CAN interfaces present` is expected here (CAN not up yet).
+Stage 4 `WARN gs_usb kernel module loaded` / `SKIP CAN interfaces present` is expected here (CAN not up yet).
+Last line: `{'PASS': 13, ... 'FAIL': 0 ...}`.
 If instead you see a pip error for one package → stop and paste the last 30 lines.
 
 **Step 3 — install CAN tools (sudo)** `[JETSON]` — changes: installs apt packages `can-utils`, `ethtool`.

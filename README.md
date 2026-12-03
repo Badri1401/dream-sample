@@ -62,6 +62,8 @@ Each run writes `runs/<time>/`: `obs_NNN.jpg` (what the model saw), `actions_NNN
 - Not yet run against a real DreamZero server, a real Piper X or on the Jetson itself.
 
 ## Jetson Orin NX
+**Start here to continue:** `TODO.md` (every remaining step with its pass check) and `CLAUDE.md` (rules for Claude
+Code; the skills it uses are in `.claude/skills/`).
 Steps for the rig PC: `jetson/JETSON_STEPS.md`. `jetson/setup_jetson.sh` installs (no sudo) and runs
 `jetson/verify_jetson.py` (8 stages: platform, packages, offline tests, CAN, arms read-only, cameras, server, one paid
 inference with `--api`). `sdk_check.py` tests the pyAgxArm Piper X calls on a virtual CAN bus without hardware.
