@@ -3,12 +3,13 @@
 `[LAPTOP]` = this laptop, `[JETSON]` = the Orin NX wired to both Piper X arms. Replace `jetson@JETSON_IP` with the
 Jetson's user and address. Nothing here moves an arm. Arms powered on, e-stop within reach, from step 7.
 
-**Step 0 — copy the folder to Jetson** `[LAPTOP]`
+**Step 0 — get the code on Jetson** `[JETSON]`
 ```bash
-rsync -a --info=progress2 --exclude .venv --exclude runs "/mnt/storage/mining_env_dataset_folder/kosha labs/Teleop/dream_sample" jetson@JETSON_IP:~/
+git clone https://github.com/Badri1401/dream-sample.git ~/dream_sample
 ```
-Expected: progress reaches 100 %, about 4 MB.
-If instead you see `Permission denied` / `Connection refused` → SSH login or address wrong → fix and repeat.
+Expected: `Cloning into '/home/<you>/dream_sample'...` and no error. Later updates: `git -C ~/dream_sample pull`.
+If instead you see `Repository not found` → repo is private now → run `gh auth login` on the Jetson first (or use the
+rsync fallback from the laptop: `rsync -a --exclude .venv --exclude runs <laptop dream_sample>/ jetson@JETSON_IP:~/dream_sample/`).
 
 **Step 1 — read-only look at Jetson** `[JETSON]`
 ```bash
