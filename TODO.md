@@ -27,13 +27,18 @@ Nothing before **E1** moves an arm.
 - [ ] J7 `verify_jetson.py --skip-tests --can can_left can_right --cams ...`. Done when: every arm and camera line PASS; you have written down which `/dev/video*` is left wrist, right wrist and external.
 - [ ] J7b Test the e-stop and the arm's power-off by hand. Done when: you have seen the arm stop.
 
+## C2. Rig calibration (shared with piper-claude-setup; ChArUco board)
+- [ ] K1 `piper_rig/CALIBRATION_RUNBOOK.md` steps 0-12. Done when: `piper_rig/rig_calib.py check` says 0 FAIL.
+  It also gives the camera devices (stable `/dev/v4l/by-path/...`) for J7/J9 and the `run_dream.py` flags:
+  `piper_rig/rig_calib.py dream --arm right` (`--can --ext0 --wrist --base-yaw-deg --gripper-max-mm --z-min-cm --speed-percent`).
+
 ## D. API, still watch-only
 - [ ] J8 One paid call: `verify_jetson.py --skip-tests --host H --port P --api`. Done when: `PASS server metadata is DreamZero-DROID`, `PASS infer reply shape (24, 8)`, `PASS reset`.
 - [ ] J9 Watch-only run, 5 chunks (`run_dream.py ... --robot piper --can can_right`, no `--execute`). Done when: `5/5`, a `runs/<time>/` folder with `summary.json`, and per-chunk latency written down (upstream claims ~3 s on H100; unmeasured here).
 
 ## E. Check the unverified assumptions (from the J9 run folder, before any motion)
 - [ ] V1 **Start pose**: the first row of `actions_000.npy` is close to `FRANKA_HOME` in `retarget.py:22`. If far apart, the first targets jump: fix `FRANKA_HOME` first.
-- [ ] V2 **Axes**: in `steps.jsonl`, the planned Piper target moves the way the dreamed video moves the hand (forward/left/up). If they are mirrored or rotated, set `--base-yaw-deg` (90/180/-90) and re-run J9.
+- [ ] V2 **Axes**: in `steps.jsonl`, the planned Piper target moves the way the dreamed video moves the hand (forward/left/up). If they are mirrored or rotated, first check `--base-yaw-deg` from `piper_rig/rig_calib.py dream` (measured in K1), then re-run J9.
 - [ ] V3 **Gripper**: DROID 1 = closed is assumed (`README`, Mapping). Check that the gripper target closes when the dream grasps.
 - [ ] V4 **Clamps**: `summary.json` ranges stay inside the 12 cm box, z >= 5 cm, <= 1 cm per step; note how often clamps fired (many clamps = mapping wrong, not model wrong).
 - [ ] V5 **Firmware**: the SDK assumes `PiperFW.DEFAULT`. If J7 joint/pose readings looked odd, check the firmware version with AgileX tools.
