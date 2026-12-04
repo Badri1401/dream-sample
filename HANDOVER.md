@@ -1,4 +1,13 @@
-# Handover: dream_sample, 2026-12-03
+# Handover: dream_sample, 2026-12-04
+## Update 2026-12-04 (later): client complete; pi-sample sibling built
+- Done, fake-tested only (`test_all.py` 19/19, `sdk_check.py` 4/4, piper_rig selftests 9/9 + 11/11):
+  `--calib` (reads `~/piper_rig_data/calibration.json`), stereo eye crop in `hw.LiveCams`, world guard `safety.py`,
+  `--arm both` (two servers; a new session_id resets DreamZero, `socket_test_optimized_AR.py:256`), `--async`
+  (our design; needs latency < half a chunk, so `--slowdown 4` with DreamZero's ~3 s).
+- Shared with `../pi_sample` (pi05_droid), byte-identical: `loop.py safety.py rig_config.py retarget.py hw.py progress.py
+  sdk_check.py check_rig.py piper_rig/`.
+- Next: TODO C/K on the Jetson (calibration first), then B/D/E/F. Nothing has touched the real rig.
+
 > Current work is Claude Opus 5.5 on the Piper X: separate repo piper-claude-setup, local `claude_piper/HANDOVER.md`. Below: the paused DreamZero track.
 ## Update 2026-12-04: shared rig calibration `piper_rig/` (same folder in dream-sample and piper-claude-setup)
 - **What:** one calibration of the rig (`~/piper_rig_data/calibration.json` on the rig PC), used by every controller.

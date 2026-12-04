@@ -2,8 +2,9 @@
 
 **Calibration (shared with the other repo):** `piper_rig/` - one calibration file for the rig, whatever software drives it. Run it with `piper_rig/CALIBRATION_RUNBOOK.md`. The folder is identical in dream-sample and piper-claude-setup.
 
-> **Now in use (2026-12-03):** Claude Opus 5.5 (effort high) drives both Piper X arms, in the separate repo
-> [piper-claude-setup](https://github.com/Badri1401/piper-claude-setup). The DreamZero client below is paused.
+> Sibling repos on the same rig: [piper-claude-setup](https://github.com/Badri1401/piper-claude-setup) (Claude Opus 5.5)
+> and pi-sample (pi0.5-DROID via openpi). `loop.py safety.py rig_config.py retarget.py hw.py` and `piper_rig/` are identical in
+> this repo and pi-sample.
 
 DreamZero ([paper](https://arxiv.org/abs/2602.15922), [code](https://github.com/dreamzero0/dreamzero)) is a 14B
 world-action model: from 3 camera views + a sentence it "dreams" the next video frames and a chunk of actions.

@@ -14,6 +14,7 @@ Two schedules:
 
 Model adapter interface (duck-typed):
   name, keys (model image keys), res (h, w), exec_horizon, history (frames kept per step; 0 = read fresh only)
+  optional prep(img) -> model-sized image (default: plain resize to res)
   frames_for(first, hist_len) -> None (read one fresh frame per key) or list of history indices (oldest first)
   obs(frames {key: (h,w,3) or (T,h,w,3)}, q7, g) -> dict ;  infer(obs, q7, g) -> (N, 8) absolute ; last_raw
   reconnect() ; reset() -> str ; close()
@@ -112,7 +113,9 @@ class ArmLoop:
 
     # ---------------------------------------------------------------- observation
     def read_frame(self):
-        return {k: resize(self.src.read(sk), self.model.res) for k, sk in self.cam_map.items()}
+        prep = getattr(self.model, "prep", None)     # e.g. pi0.5 letterbox (resize_with_pad); default plain resize
+        return {k: prep(self.src.read(sk)) if prep else resize(self.src.read(sk), self.model.res)
+                for k, sk in self.cam_map.items()}
 
     def make_obs(self, first):
         idx = self.model.frames_for(first, len(self.hist))
