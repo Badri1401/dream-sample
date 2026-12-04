@@ -1,8 +1,9 @@
 # dream_sample: rules for Claude Code (laptop or Jetson)
 
-**Current goal (2026-12-03):** Claude Opus 5.5 (effort high) drives the bimanual Piper X in the SEPARATE repo
-piper-claude-setup, checked out locally at `claude_piper/` (gitignored here; own git, CLAUDE.md, HANDOVER.md, TODO.md). This repo's DreamZero work is paused.
-**Earlier goal:** run DreamZero-DROID (cloud server) zero-shot on one arm of the rig; client on a Jetson Orin NX.
+**Goal:** DreamZero-DROID (cloud server) zero-shot on one or both arms of the bimanual Piper X; client on a Jetson Orin NX.
+Code complete and fake-tested (2026-12-04): `--calib`, stereo crop, world guard, `--arm both`, `--async`. Nothing has run on the rig.
+Sibling repos, same rig + same `piper_rig/`: piper-claude-setup (Claude Opus 5.5, local `claude_piper/`, gitignored here)
+and pi-sample (pi0.5-DROID, local `../pi_sample/`).
 **Next step:** the first unticked box in `TODO.md`. Context from the last session: `HANDOVER.md` (if present).
 
 ## Rules
@@ -21,6 +22,9 @@ piper-claude-setup, checked out locally at `claude_piper/` (gitignored here; own
 - Model output: (24, 8) = 7 Franka joint positions + gripper, 15 Hz. Retargeted by Franka FK onto one Piper (`retarget.py`).
 - Piper X SDK: `pyAgxArm` pinned in `requirements.txt`. DreamZero repo pinned in `cloud/setup_server.sh`.
 - `websockets` < 14 (Python 3.8, JetPack 5) has no ping arguments; `dz_client.connect` falls back.
-- Tests: `.venv/bin/python test_all.py` (8/8), `.venv/bin/python sdk_check.py` (4/4), `jetson/verify_jetson.py` (8 stages).
+- Tests: `.venv/bin/python test_all.py` (19/19), `.venv/bin/python sdk_check.py` (4/4), `jetson/verify_jetson.py` (8 stages).
+- Shared with pi-sample (keep IDENTICAL, `diff` them): `hw.py progress.py retarget.py safety.py loop.py rig_config.py
+  sdk_check.py check_rig.py piper_rig/`. Model-specific: `run_dream.py dz_client.py fake_server.py test_all.py cloud/`.
+- `--calib` reads `~/piper_rig_data/calibration.json`; `--arm both` = two servers; `--async` needs latency < half a chunk.
 
 Skills for this repo live in `.claude/skills/`, and Claude Code loads them automatically when started in this folder.

@@ -22,7 +22,7 @@ If instead you see `0` for gs_usb → module not loaded yet → fine until step 
 ```bash
 bash ~/dream_sample/jetson/setup_jetson.sh
 ```
-Expected near the end: `PASS  test_all.py  8/8 loop cases passed` and `PASS  sdk_check.py  4/4 SDK checks passed`.
+Expected near the end: `PASS  test_all.py  19/19 loop cases passed` and `PASS  sdk_check.py  4/4 SDK checks passed`.
 Stage 4 `WARN gs_usb kernel module loaded` / `SKIP CAN interfaces present` is expected here (CAN not up yet).
 Last line: `{'PASS': 13, ... 'FAIL': 0 ...}`.
 If instead you see a pip error for one package → stop and paste the last 30 lines.
@@ -71,10 +71,13 @@ cd ~/dream_sample && .venv/bin/python jetson/verify_jetson.py --skip-tests --hos
 Expected: `PASS server metadata is DreamZero-DROID`, `PASS infer reply shape (24, 8)`, `PASS reset reset successful`.
 First call can take minutes (server warm-up).
 
-**Step 9 — first watch-only run (arm does not move)** `[JETSON]`
+**Step 9 — first watch-only run (arm does not move)** `[JETSON]` (after the rig calibration, TODO K1: `piper_rig/rig_calib.py check` 0 FAIL)
 ```bash
-cd ~/dream_sample && .venv/bin/python run_dream.py --host HOST --port PORT --source cams --ext0 /dev/videoA --ext1 /dev/videoB --wrist /dev/videoC --robot piper --can can_right --prompt "pick up the cup" --chunks 5
+cd ~/dream_sample && .venv/bin/python run_dream.py --calib --arm right --host HOST --port PORT --source cams --robot piper --prompt "pick up the cup" --chunks 5
 ```
-Expected: progress bar to `5/5`, then `stop: done | 5 chunks | latency [...]` and a `runs/<time>/` folder.
+Expected: `camera modes as delivered: {... '3840x1200' ...}`, progress bar to `5/5`, then
+`right: stop done | 5 chunks | latency [...]` and a `runs/<time>/` folder.
+If instead you see `not a side-by-side stereo frame` → the camera came up in another mode → paste the line.
+Without a calibration yet: `--ext0 /dev/videoA --ext1 /dev/videoB --wrist /dev/videoC --can can_right` instead of `--calib`.
 
 Paste the output of steps 1, 2, 7, 8 and 9 (and `runs/<time>/summary.json`). `--execute` (arm moves) only after that.
