@@ -6,6 +6,7 @@ piper-claude-setup, checked out locally at `claude_piper/` (gitignored here; own
 **Next step:** the first unticked box in `TODO.md`. Context from the last session: `HANDOVER.md` (if present).
 
 ## Rules
+- Rig calibration: `piper_rig/` (identical in both repos: change both, `diff -r` them). Runbook: `piper_rig/CALIBRATION_RUNBOOK.md`.
 - The user runs all `sudo`, hardware (arms, CAN, cameras) and other-machine commands. Give numbered steps with the
   `operator-commands` skill; diagnose only from pasted output. Never claim a result the user has not pasted.
 - Safety: never call `disable()` on a Piper (it drops the arm). Watch-only first; `--execute` only after TODO section E

@@ -1,5 +1,7 @@
 # dream_sample: DreamZero-DROID on the bimanual Piper X rig
 
+**Calibration (shared with the other repo):** `piper_rig/` - one calibration file for the rig, whatever software drives it. Run it with `piper_rig/CALIBRATION_RUNBOOK.md`. The folder is identical in dream-sample and piper-claude-setup.
+
 > **Now in use (2026-12-03):** Claude Opus 5.5 (effort high) drives both Piper X arms, in the separate repo
 > [piper-claude-setup](https://github.com/Badri1401/piper-claude-setup). The DreamZero client below is paused.
 
